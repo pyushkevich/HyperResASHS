@@ -1,6 +1,6 @@
 [project]
 name="hyperresashs"
-version="1.1.0"
+version="1.1.2"
 requires-python = ">=3.10"
 description="Isotropic segmentation pipeline for MTL subregions from multi-modality 3T MRI"
 readme="README.md"
@@ -66,8 +66,8 @@ dependencies = [
 ]
 
 [project.urls]
-repository = "https://github.com/liyue3780/HyperResASHS"
-homepage = "https://github.com/liyue3780/HyperResASHS"
+repository = "https://github.com/pyushkevich/HyperResASHS"
+homepage = "https:ashs.itksnap.org"
 
 [build-system]
 requires = ["setuptools"]
