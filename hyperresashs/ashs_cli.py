@@ -27,7 +27,7 @@ def main():
         prog='hrashs',
         description='HyperResASHS: High-Resolution Automatic Segmentation of Hippocampal Subfields',
         epilog="""HyperResASHS (C) 2026 by Yue Li, Paul Yushkevich, and UPenn Patch Lab.
-                    Citation: https://doi.org/10.48550/arXiv.2508.17171
+                    Citation: https://doi.org/10.1016/j.neuroimage.2026.122294
                     GitHub:   https://github.com/liyue3780/HyperResASHS.git""")
     
     # Create subparsers for different commands
@@ -242,10 +242,10 @@ def print_header(metadata):
 
     main_citation = """\
         Li, Y., Khandelwal, P., Jena, R., Xie, L., Duong, M., Denning, A.E., Brown, C.A.,
-        Wisse, L.E., Das, S.R., Wolk, D.A. and Yushkevich, P.A., 2025.
-        Achieving detailed medial temporal lobe segmentation with upsampled
-        isotropic training from implicit neural representation.
-        arXiv preprint arXiv:2508.17171."""
+        Wisse, L.E., Das, S.R., Wolk, D.A. and Yushkevich, P.A., 2026.
+        Achieving detailed medial temporal lobe segmentation with upsampled 
+		isotropic training from implicit neural representation.
+        Neuroimage, 342, 122294."""
     nnunet_citation = """\
         Isensee, F., Jaeger, P. F., Kohl, S. A., Petersen, J., & Maier-Hein, K. H. (2021). 
         nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. 
