@@ -67,7 +67,7 @@ dependencies = [
 
 [project.urls]
 repository = "https://github.com/pyushkevich/HyperResASHS"
-homepage = "https:ashs.itksnap.org"
+homepage = "https://ashs.itksnap.org"
 
 [build-system]
 requires = ["setuptools"]
