@@ -247,6 +247,11 @@ How images and segmentations are upsampled during training. `INRUpsampling` uses
 `TARGET_SPACING`:
 Specifies the resolution to which images should be upsampled when using `INRUpsampling`. By default (value `0.0`), resolution is determined based on the TSE image, making the image isotropic or nearly isotropic. For example, image with `0.4x0.5x2.0` resolution would be upsampled to `0.4x0.5x0.4`. You can also specify a target resolution here, either as a vector `0.4x0.4x0.4` or as the desired dimension `0.4`. 
 
+`INR_SEG_CLEANUP_MODE`:
+Specifies if any cleanup is applied to INR-upsampled segmentations. The options are 
+* `keep_largest_cc`: Only the largest connected component from the segmentation is kept. To maintain backward compatibility, this is the default setting, but this will not work in situations where the ground truth segmentation is expected to have multiple components.
+* `none`: No cleanup is performed
+
 `SIDES`: 
 When left and right target structures are segmented using separately trained nnU-Net networks (e.g., medial temporal lobe), this should be a list containing `left`, `right`. For structures that do not separate by hemisphere (e.g., brainstem), this can be `mid`. 
 

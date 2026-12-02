@@ -283,7 +283,11 @@ def nnunet_configure_device(device:str, num_cpu_threads: int) -> torch.device:
         # multithreading in torch doesn't help nnU-Net if run on GPU
         if torch.get_num_threads() != 1:
             torch.set_num_threads(1)
-            torch.set_num_interop_threads(1)
+        if torch.get_num_interop_threads() != 1:
+            try:
+                torch.set_num_interop_threads(1)
+            except RuntimeError:
+                pass
         return torch.device(device)
     elif device == 'mps':
         return torch.device('mps')

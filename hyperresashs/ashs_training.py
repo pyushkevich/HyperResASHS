@@ -215,6 +215,7 @@ class HyperASHSTraining:
             'UPSAMPLING_METHOD': 'INRUpsampling',
             'TRAINER': 'ModAugPartialCoverageUNetTrainer',
             'CONDITION': 'in_vivo',
+            'INR_SEG_CLEANUP_MODE': 'keep_largest_cc',
             'ASHS_TSE_REGION_CROP': ASHSProcessor.get_config_defaults()['ASHS_TSE_REGION_CROP'],
         }
         
@@ -398,9 +399,15 @@ class HyperASHSTraining:
             # Resample the INR output back to the original space of the T2 hyper-resolution patch
             # In the process, also extract the single largest connected component
             # TODO: this might not work for some atlases!!!
+            inr_cleanup_mode = self.config.get('INR_SEG_CLEANUP_MODE')
             c3d = Convert3D()
             c3d.push(lp.t2_patch_hyperres.data)      # hyper_primary
-            c3d.execute(f"{fn_inr_final_seg} -as S -dup -thresh 1 inf 1 0 -comp -thresh 1 1 1 0 -times -int 0 -reslice-identity")
+            if inr_cleanup_mode == 'keep_largest_cc':
+                c3d.execute(f"{fn_inr_final_seg} -as S -dup -thresh 1 inf 1 0 -comp -thresh 1 1 1 0 -times -int 0 -reslice-identity")
+            elif inr_cleanup_mode == 'none':
+                c3d.execute(f"{fn_inr_final_seg} -as S -int 0 -reslice-identity")
+            else:
+                raise ValueError(f'Invalid config setting INR_SEG_CLEANUP_MODE={inr_cleanup_mode}')
             lp.t2_patch_hyperres_seg.data = c3d.peek(-1)   
             
             # Compute overlap between the upsampled segmentation and what was input
